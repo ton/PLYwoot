@@ -884,3 +884,20 @@ TEST_CASE("Test performing an implicit type conversion on the list type", "[istr
                                            {2, 3, 7}, {2, 7, 6}, {3, 0, 4}, {3, 4, 7}, {1, 2, 6}, {1, 6, 5}};
   CHECK(expectedTriangles == triangles);
 }
+
+// Note; this test used to fail at some point in time, when not using the
+// optional FastFloat dependency.
+TEST_CASE("Test that reading an ASCII PLY file with double precision preserves that precision", "[istream]")
+{
+  auto inputFilename = GENERATE("test/input/ascii/pi.ply");
+
+  std::ifstream ifs{inputFilename};
+  const plywoot::IStream plyFile{ifs};
+
+  using DataLayout = plywoot::reflect::Layout<double>;
+
+  std::vector<double> numbers = plyFile.readElement<double, DataLayout>();
+  REQUIRE(numbers.size() == 1);
+
+  CHECK(3.141592653589793 == numbers.front());
+}

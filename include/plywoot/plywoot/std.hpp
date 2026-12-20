@@ -150,7 +150,7 @@ inline double to_number<double>(const char *first, const char *, const char **en
   *end = fast_float::from_chars(first, last, x).ptr;
   return x;
 #else
-  return std::strtof(first, const_cast<char **>(end));
+  return std::strtod(first, const_cast<char **>(end));
 #endif
 }
 
