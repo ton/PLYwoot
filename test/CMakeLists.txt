@@ -1,22 +1,28 @@
 include(FetchBoostContent)
 
-FetchBoostContent_Declare(
-  boost_iostreams
-  GIT_REPOSITORY https://github.com/boostorg/iostreams
-  GIT_TAG boost-1.91.0
-)
-
-FetchBoostContent_MakeAvailable(boost_iostreams)
-
-FetchContent_Declare(
-  Catch2
-  GIT_REPOSITORY https://github.com/catchorg/Catch2
-  GIT_TAG v3.14.0
-)
-
-FetchContent_MakeAvailable(Catch2)
-
+find_package(Boost 1.91 COMPONENTS iostreams)
+find_package(Catch2 3.14.0)
 find_package(ZLIB REQUIRED)
+
+if(NOT Boost_FOUND)
+  FetchBoostContent_Declare(
+    boost_iostreams
+    GIT_REPOSITORY https://github.com/boostorg/iostreams
+    GIT_TAG boost-1.91.0
+  )
+
+  FetchBoostContent_MakeAvailable(boost_iostreams)
+endif()
+
+if(NOT Catch2_FOUND)
+  FetchContent_Declare(
+    Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2
+    GIT_TAG v3.14.0
+  )
+
+  FetchContent_MakeAvailable(Catch2)
+endif()
 
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 
